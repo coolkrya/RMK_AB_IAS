@@ -20,7 +20,7 @@ public abstract class AppDatabase extends RoomDatabase {
                                     context.getApplicationContext(),
                                     AppDatabase.class,
                                     "superhero_database.db"
-                            ).allowMainThreadQueries() // Для упрощения (в реальном проекте не рекомендуется)
+                            ).allowMainThreadQueries() 
                             .build();
                 }
             }

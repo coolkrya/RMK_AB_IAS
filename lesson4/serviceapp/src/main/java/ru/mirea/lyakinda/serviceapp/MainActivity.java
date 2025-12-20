@@ -26,10 +26,10 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Проверка и запрос разрешений
+
         checkPermissions();
 
-        // Обработчики кнопок
+
         binding.buttonPlay.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -44,12 +44,12 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Обновляем статус
+
         updateStatus("Приложение запущено");
     }
 
     private void checkPermissions() {
-        // Проверяем разрешение на уведомления (Android 13+)
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this,
                     Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
@@ -63,7 +63,7 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        // Проверяем разрешение на foreground service
+
         if (ContextCompat.checkSelfPermission(this,
                 Manifest.permission.FOREGROUND_SERVICE) != PackageManager.PERMISSION_GRANTED) {
 
@@ -98,11 +98,11 @@ public class MainActivity extends AppCompatActivity {
         Intent serviceIntent = new Intent(this, PlayerService.class);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            // Для Android 8.0+ используем startForegroundService
+
             ContextCompat.startForegroundService(this, serviceIntent);
             updateLog("Используется startForegroundService (API 26+)");
         } else {
-            // Для старых версий
+
             startService(serviceIntent);
             updateLog("Используется startService");
         }
@@ -136,7 +136,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        // Останавливаем сервис при закрытии приложения
+
         stopMusicService();
     }
 }

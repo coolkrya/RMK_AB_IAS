@@ -25,18 +25,16 @@ public class PlayerService extends Service {
         super.onCreate();
         Log.d("PlayerService", "onCreate");
 
-        // Создание канала уведомлений (Android 8.0+)
         createNotificationChannel();
 
-        // Создание уведомления
+
         Notification notification = createNotification();
 
-        // Запуск сервиса в foreground с уведомлением
+
         startForeground(1, notification);
 
-        // Инициализация MediaPlayer
         mediaPlayer = MediaPlayer.create(this, R.raw.music);
-        mediaPlayer.setLooping(false); // Не зацикливать воспроизведение
+        mediaPlayer.setLooping(false); 
 
         Log.d("PlayerService", "MediaPlayer создан");
     }
@@ -49,19 +47,17 @@ public class PlayerService extends Service {
             mediaPlayer.start();
             Log.d("PlayerService", "Воспроизведение начато");
 
-            // Слушатель окончания воспроизведения
+     
             mediaPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                 @Override
                 public void onCompletion(MediaPlayer mp) {
                     Log.d("PlayerService", "Воспроизведение завершено");
-                    stopForeground(true); // Убираем уведомление
-                    stopSelf(); // Останавливаем сервис
-                }
+                    stopForeground(true); 
+                    stopSelf(); 
             });
         }
 
-        return START_STICKY; // Поведение при перезапуске
-    }
+        return START_STICKY; 
 
     @Override
     public void onDestroy() {

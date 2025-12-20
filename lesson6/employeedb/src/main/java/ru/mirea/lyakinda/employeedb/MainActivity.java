@@ -25,17 +25,17 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Инициализация базы данных
+   
         database = App.getInstance().getDatabase();
         superheroDao = database.superheroDao();
 
-        // Инициализация UI элементов
+       
         initUI();
 
-        // Настройка RecyclerView
+        
         setupRecyclerView();
 
-        // Загрузка и отображение данных
+        
         loadSuperheroes();
     }
 
@@ -54,7 +54,7 @@ public class MainActivity extends AppCompatActivity {
         btnShowAll = findViewById(R.id.btnShowAll);
         btnSearch = findViewById(R.id.btnSearch);
 
-        // Обработчики нажатий
+       
         btnAdd.setOnClickListener(v -> addSuperHero());
         btnDeleteAll.setOnClickListener(v -> deleteAllSuperheroes());
         btnShowAll.setOnClickListener(v -> loadSuperheroes());
@@ -75,7 +75,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void addSuperHero() {
-        // Получение данных из полей ввода
+        
         String name = etName.getText().toString().trim();
         String realName = etRealName.getText().toString().trim();
         String universe = etUniverse.getText().toString().trim();
@@ -83,7 +83,7 @@ public class MainActivity extends AppCompatActivity {
         String powerLevelStr = etPowerLevel.getText().toString().trim();
         String firstAppearance = etFirstAppearance.getText().toString().trim();
 
-        // Валидация
+        
         if (name.isEmpty() || realName.isEmpty() || universe.isEmpty() ||
                 powers.isEmpty() || powerLevelStr.isEmpty()) {
             Toast.makeText(this, "Заполните все обязательные поля!", Toast.LENGTH_SHORT).show();
@@ -93,18 +93,18 @@ public class MainActivity extends AppCompatActivity {
         try {
             int powerLevel = Integer.parseInt(powerLevelStr);
 
-            // Создание нового супер-героя
+            
             SuperHero superhero = new SuperHero(
                     name, realName, universe, powers, powerLevel, firstAppearance
             );
 
-            // Добавление в базу данных в отдельном потоке
+            
             new Thread(() -> {
                 superheroDao.insert(superhero);
                 runOnUiThread(() -> {
                     Toast.makeText(this, "Супер-герой добавлен!", Toast.LENGTH_SHORT).show();
                     clearFields();
-                    loadSuperheroes(); // Обновление списка
+                    loadSuperheroes(); 
                 });
             }).start();
 
@@ -118,7 +118,7 @@ public class MainActivity extends AppCompatActivity {
             superheroDao.deleteAll();
             runOnUiThread(() -> {
                 Toast.makeText(this, "Все супер-герои удалены!", Toast.LENGTH_SHORT).show();
-                loadSuperheroes(); // Обновление списка
+                loadSuperheroes(); 
             });
         }).start();
     }

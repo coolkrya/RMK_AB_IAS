@@ -53,19 +53,19 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Инициализация UI элементов
+ 
         recordButton = findViewById(R.id.recordButton);
         playButton = findViewById(R.id.playButton);
         statusTextView = findViewById(R.id.statusTextView);
         fileInfoTextView = findViewById(R.id.fileInfoTextView);
 
-        // Инициализация лаунчера разрешений
+
         initPermissionLauncher();
 
-        // Проверка разрешений
+
         checkPermissions();
 
-        // Обработчики нажатий кнопок
+
         recordButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -99,7 +99,7 @@ public class MainActivity extends AppCompatActivity {
                         mediaGranted = permissions.getOrDefault(
                                 Manifest.permission.READ_MEDIA_AUDIO, true);
                     } else {
-                        // Для старых версий считаем, что разрешение есть
+                       
                         mediaGranted = true;
                     }
 
@@ -122,37 +122,37 @@ public class MainActivity extends AppCompatActivity {
     private void checkPermissions() {
         String[] permissions;
 
-        // Определяем нужные разрешения в зависимости от версии Android
+    
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // Android 13+
+            
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                // Android 14+
+                
                 permissions = new String[] {
                         Manifest.permission.RECORD_AUDIO,
                         Manifest.permission.READ_MEDIA_AUDIO
                 };
             } else {
-                // Android 13
+                
                 permissions = new String[] {
                         Manifest.permission.RECORD_AUDIO,
                         Manifest.permission.READ_MEDIA_AUDIO
                 };
             }
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // Android 11-12
+            
             permissions = new String[] {
                     Manifest.permission.RECORD_AUDIO,
                     Manifest.permission.MANAGE_EXTERNAL_STORAGE
             };
         } else {
-            // Android 10 и ниже
+           
             permissions = new String[] {
                     Manifest.permission.RECORD_AUDIO,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
             };
         }
 
-        // Проверяем, все ли разрешения уже предоставлены
+        
         boolean allGranted = true;
         for (String permission : permissions) {
             if (ContextCompat.checkSelfPermission(this, permission)
@@ -167,7 +167,7 @@ public class MainActivity extends AppCompatActivity {
             statusTextView.setText("Готов к записи");
             Log.d(TAG, "Все разрешения уже предоставлены");
         } else {
-            // Запрашиваем разрешения
+            
             permissionLauncher.launch(permissions);
         }
     }
@@ -182,10 +182,10 @@ public class MainActivity extends AppCompatActivity {
 
     private void startRecording() {
         try {
-            // Создаем файл для записи
+            
             audioFilePath = createAudioFile();
 
-            // Настраиваем MediaRecorder
+           
             mediaRecorder = new MediaRecorder();
             mediaRecorder.setAudioSource(MediaRecorder.AudioSource.MIC);
             mediaRecorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
@@ -200,7 +200,7 @@ public class MainActivity extends AppCompatActivity {
             isRecording = true;
             hasRecording = true;
 
-            // Обновляем UI
+            
             recordButton.setText("Остановить запись");
             playButton.setEnabled(false);
             statusTextView.setText("Идет запись...");
@@ -226,12 +226,11 @@ public class MainActivity extends AppCompatActivity {
 
                 isRecording = false;
 
-                // Обновляем UI
                 recordButton.setText("Начать запись");
                 playButton.setEnabled(true);
                 statusTextView.setText("Запись завершена");
 
-                // Показываем информацию о файле
+                
                 File audioFile = new File(audioFilePath);
                 String fileInfo = String.format("Файл: %s (%.2f МБ)",
                         audioFile.getName(),
@@ -267,12 +266,12 @@ public class MainActivity extends AppCompatActivity {
 
                 isPlaying = true;
 
-                // Обновляем UI
+        
                 playButton.setText("Остановить воспроизведение");
                 recordButton.setEnabled(false);
                 statusTextView.setText("Воспроизведение...");
 
-                // Обработчик завершения воспроизведения
+                
                 mediaPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                     @Override
                     public void onCompletion(MediaPlayer mp) {
@@ -303,7 +302,7 @@ public class MainActivity extends AppCompatActivity {
 
         isPlaying = false;
 
-        // Обновляем UI
+      
         playButton.setText("Воспроизвести");
         recordButton.setEnabled(true);
         statusTextView.setText("Готов к записи");
@@ -318,17 +317,17 @@ public class MainActivity extends AppCompatActivity {
 
         File storageDir;
 
-        // В зависимости от версии Android выбираем директорию
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            // Для Android 10+ используем специальную директорию
+            
             storageDir = getExternalFilesDir(Environment.DIRECTORY_MUSIC);
         } else {
-            // Для старых версий
+            
             storageDir = Environment.getExternalStoragePublicDirectory(
                     Environment.DIRECTORY_MUSIC);
         }
 
-        // Создаем директорию, если ее нет
+       
         if (storageDir != null && !storageDir.exists()) {
             storageDir.mkdirs();
         }
@@ -336,7 +335,7 @@ public class MainActivity extends AppCompatActivity {
         if (storageDir != null) {
             return new File(storageDir, fileName).getAbsolutePath();
         } else {
-            // Fallback на внутреннее хранилище
+            
             return new File(getFilesDir(), fileName).getAbsolutePath();
         }
     }
@@ -345,7 +344,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onStop() {
         super.onStop();
 
-        // Останавливаем запись и воспроизведение при закрытии приложения
+
         if (isRecording) {
             stopRecording();
         }
@@ -359,7 +358,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
 
-        // Освобождаем ресурсы
+    
         if (mediaRecorder != null) {
             mediaRecorder.release();
             mediaRecorder = null;

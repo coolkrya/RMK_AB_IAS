@@ -18,22 +18,21 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // 1. Работа с главным потоком (как в файле)
+
         Thread mainThread = Thread.currentThread();
         String initialThreadName = mainThread.getName();
         binding.textViewThreadInfo.setText("Имя главного потока: " + initialThreadName);
 
-        // Изменяем имя главного потока
         mainThread.setName("MIREA_MAIN_THREAD");
         binding.textViewThreadInfo.append("\nНовое имя: " + mainThread.getName());
 
-        // Получаем информацию о группе потоков
+
         Log.d("ThreadInfo", "Group: " + mainThread.getThreadGroup());
 
-        // Приоритет потока
+
         binding.textViewThreadInfo.append("\nПриоритет: " + mainThread.getPriority());
 
-        // 2. Обработка нажатия кнопки расчета
+
         binding.buttonCalculate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -41,7 +40,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 3. Кнопка для демонстрации блокировки UI (как в файле)
         binding.buttonCalculate.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
@@ -68,19 +66,18 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        // Создаем фоновый поток как в примере из файла
+
         new Thread(new Runnable() {
             public void run() {
                 int numberThread = counter++;
-                String group = "БСБО-XX-XX"; // Замените на вашу группу
-                int listNumber = 1; // Ваш номер по списку
+                String group = "БИСО-01-21"; 
 
                 Log.d("ThreadProject", String.format(
                         "Запущен поток № %d студентом группы № %s номер по списку № %d",
                         numberThread, group, listNumber));
 
-                // Имитация долгой операции (как в файле)
-                long endTime = System.currentTimeMillis() + 5 * 1000; // 5 секунд
+
+                long endTime = System.currentTimeMillis() + 5 * 1000; 
                 while (System.currentTimeMillis() < endTime) {
                     synchronized (this) {
                         try {
@@ -91,22 +88,22 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
 
-                // Расчет среднего
+   
                 final double average = (double) totalPairs / studyDays;
 
-                // Вывод в лог
+     
                 Log.d("ThreadProject", "Выполнен поток № " + numberThread);
                 Log.d("ThreadProject", String.format(
                         "Результат: %.2f пар в день", average));
 
-                // Обновляем UI в главном потоке
+               
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         binding.textViewResult.setText(
                                 String.format("Среднее количество пар в день: %.2f", average));
 
-                        // Добавляем информацию о фоновом потоке
+                        
                         binding.textViewThreadInfo.append(
                                 "\nРасчет выполнен в фоновом потоке");
                     }
@@ -115,12 +112,12 @@ public class MainActivity extends AppCompatActivity {
         }).start();
     }
 
-    // Метод для демонстрации блокировки UI (как в файле, стр. 14-15)
+    
     private void simulateLongOperationInMainThread() {
         Toast.makeText(this, "Начата долгая операция в главном потоке...", Toast.LENGTH_SHORT).show();
 
-        // Код из файла (стр. 14)
-        long endTime = System.currentTimeMillis() + 5 * 1000; // 5 секунд
+    
+        long endTime = System.currentTimeMillis() + 5 * 1000;
 
         while (System.currentTimeMillis() < endTime) {
             synchronized (this) {

@@ -21,7 +21,7 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Создание обработчика для главного потока (1)
+
         mainThreadHandler = new Handler(Looper.getMainLooper()) {
             @Override
             public void handleMessage(Message msg) {
@@ -31,7 +31,6 @@ public class MainActivity extends AppCompatActivity {
             }
         };
 
-        // Создание и запуск потока с Looper (2)
         myLooper = new MyLooper(mainThreadHandler);
         myLooper.start();
 
@@ -52,16 +51,15 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        // Формируем данные для отправки
+
         String data = age + "|" + job;
 
-        // Проверяем, готов ли handler в MyLooper
+
         if (myLooper.mHandler == null) {
             binding.textViewResult.setText("Looper еще не готов. Подождите...");
             return;
         }
 
-        // Создаем и отправляем сообщение (как в файле стр. 22)
         Message msg = Message.obtain();
         Bundle bundle = new Bundle();
         bundle.putString("KEY", data);
@@ -76,7 +74,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        // Останавливаем Looper при уничтожении Activity
+
         if (myLooper != null && myLooper.mHandler != null) {
             myLooper.mHandler.getLooper().quit();
         }

@@ -31,10 +31,10 @@ public class MyLoader extends AsyncTaskLoader<String> {
 
     @Override
     public String loadInBackground() {
-        // Имитация долгой операции (как в файле стр. 27)
+        
         SystemClock.sleep(5000);
 
-        // Дешифровка (как в файле стр. 29)
+        
         if (encryptedText != null && keyBytes != null) {
             try {
                 SecretKey originalKey = new SecretKeySpec(keyBytes, 0, keyBytes.length, "AES");

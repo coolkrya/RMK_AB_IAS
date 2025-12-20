@@ -20,7 +20,7 @@ public class UploadWorker extends Worker {
     @NonNull
     @Override
     public Result doWork() {
-        // Получаем входные данные
+        
         String inputData = getInputData().getString("KEY_DATA");
         int taskNumber = getInputData().getInt("TASK_NUMBER", 0);
 
@@ -28,10 +28,10 @@ public class UploadWorker extends Worker {
         logMessage("Требования: " + getRequirementsInfo());
 
         try {
-            // Имитация работы (10 секунд)
+           
             TimeUnit.SECONDS.sleep(10);
 
-            // Создаем выходные данные
+           
             Data outputData = new Data.Builder()
                     .putString("RESULT", "Задача " + taskNumber + " выполнена успешно!")
                     .putLong("TIMESTAMP", System.currentTimeMillis())
@@ -52,7 +52,7 @@ public class UploadWorker extends Worker {
     private String getRequirementsInfo() {
         StringBuilder info = new StringBuilder();
 
-        // Проверяем требования (пример)
+        
         info.append("WiFi: ").append(isWiFiConnected() ? "да" : "нет").append(", ");
         info.append("Зарядка: ").append(isCharging() ? "да" : "нет").append(", ");
         info.append("Батарея: ").append(getBatteryLevel()).append("%");
@@ -61,24 +61,23 @@ public class UploadWorker extends Worker {
     }
 
     private boolean isWiFiConnected() {
-        // В реальном приложении здесь проверка подключения
+       
         return true;
     }
 
     private boolean isCharging() {
-        // В реальном приложении здесь проверка зарядки
+        
         return false;
     }
 
     private int getBatteryLevel() {
-        // В реальном приложении здесь получение уровня батареи
+       
         return 75;
     }
 
     private void logMessage(String message) {
         Log.d(TAG, message);
 
-        // Можно отправить сообщение в активность через LiveData или Broadcast
-        // Но для простоты используем только Log
+
     }
 }

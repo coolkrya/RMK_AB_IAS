@@ -33,13 +33,13 @@ public class SuperHeroAdapter extends RecyclerView.Adapter<SuperHeroAdapter.View
         holder.tvUniverse.setText("Вселенная: " + hero.getUniverse());
         holder.tvPowerLevel.setText(String.valueOf(hero.getPowerLevel()));
 
-        // Изменяем цвет уровня силы
+        
         if (hero.getPowerLevel() >= 90) {
-            holder.tvPowerLevel.setTextColor(0xFFD32F2F); // Красный
+            holder.tvPowerLevel.setTextColor(0xFFD32F2F); 
         } else if (hero.getPowerLevel() >= 70) {
-            holder.tvPowerLevel.setTextColor(0xFFF57C00); // Оранжевый
+            holder.tvPowerLevel.setTextColor(0xFFF57C00); 
         } else {
-            holder.tvPowerLevel.setTextColor(0xFF388E3C); // Зеленый
+            holder.tvPowerLevel.setTextColor(0xFF388E3C); 
         }
     }
 

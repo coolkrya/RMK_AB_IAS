@@ -22,7 +22,7 @@ public class MainActivity extends AppCompatActivity {
 
         tvInfo = binding.tvInfo;
 
-        // Начальное сообщение с описанием методов
+        
         String description = "Методы:\n" +
                 "1. runOnUiThread(Runnable) - выполняется немедленно в UI потоке\n" +
                 "2. post(Runnable) - добавляет в очередь UI потока\n" +
@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startThreads() {
-        // Создаем 3 Runnable (как в файле стр. 19)
+        
         final Runnable runn1 = new Runnable() {
             public void run() {
                 String text = tvInfo.getText() + "\nrunn1 выполнен (runOnUiThread)";
@@ -64,23 +64,23 @@ public class MainActivity extends AppCompatActivity {
             }
         };
 
-        // Запускаем фоновый поток (как в файле стр. 19-20)
+        
         Thread t = new Thread(new Runnable() {
             public void run() {
                 try {
-                    // Ждем 2 секунды
+                    
                     TimeUnit.SECONDS.sleep(2);
 
-                    // 1. runOnUiThread - выполнится сразу
+                    
                     runOnUiThread(runn1);
 
-                    // Ждем 1 секунду
+                    
                     TimeUnit.SECONDS.sleep(1);
 
-                    // 2. postDelayed - выполнится через 2 секунды
+                    
                     tvInfo.postDelayed(runn3, 2000);
 
-                    // 3. post - добавится в очередь UI потока
+                    
                     tvInfo.post(runn2);
 
                 } catch (InterruptedException e) {

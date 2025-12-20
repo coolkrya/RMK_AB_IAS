@@ -25,13 +25,13 @@ public class NotificationWorker extends Worker {
     public Result doWork() {
         Log.d(TAG, "NotificationWorker начал работу");
 
-        // Получаем данные
+        
         String message = getInputData().getString("MESSAGE");
         if (message == null) {
             message = "Задача WorkManager выполнена!";
         }
 
-        // Создаем уведомление
+        
         showNotification(message);
 
         Log.d(TAG, "Уведомление показано: " + message);

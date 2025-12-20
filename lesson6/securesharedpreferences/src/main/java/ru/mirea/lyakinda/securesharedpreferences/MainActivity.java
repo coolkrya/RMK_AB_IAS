@@ -19,10 +19,9 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         try {
-            // Создание мастер-ключа
+
             String mainKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC);
 
-            // Создание EncryptedSharedPreferences
             secureSharedPreferences = EncryptedSharedPreferences.create(
                     "secret_shared_prefs",
                     mainKeyAlias,
@@ -31,12 +30,11 @@ public class MainActivity extends AppCompatActivity {
                     EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
             );
 
-            // Сохранение данных
             secureSharedPreferences.edit()
                     .putString("favorite_poet", "Александр Пушкин")
                     .apply();
 
-            // Чтение данных
+          
             String poet = secureSharedPreferences.getString("favorite_poet", "Не указан");
 
         } catch (GeneralSecurityException | IOException e) {

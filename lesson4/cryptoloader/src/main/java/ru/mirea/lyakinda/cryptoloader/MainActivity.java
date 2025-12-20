@@ -43,11 +43,11 @@ public class MainActivity extends AppCompatActivity implements
             return;
         }
 
-        // Генерация ключа и шифрование
+        
         SecretKey secretKey = AESUtils.generateKey();
         byte[] encryptedText = AESUtils.encryptMsg(phrase, secretKey);
 
-        // Отправка данных в Loader через Bundle
+        
         Bundle bundle = new Bundle();
         bundle.putByteArray(MyLoader.ARG_WORD, encryptedText);
         bundle.putByteArray(MyLoader.ARG_KEY, secretKey.getEncoded());
@@ -72,12 +72,12 @@ public class MainActivity extends AppCompatActivity implements
         if (loader.getId() == LoaderID) {
             Log.d(TAG, "onLoadFinished: " + s);
 
-            // Показываем результат через Snackbar
+            
             Snackbar.make(binding.getRoot(),
                     "Дешифрованная фраза: " + s,
                     Snackbar.LENGTH_LONG).show();
 
-            // Или через Toast
+            
             Toast.makeText(this, "Результат: " + s, Toast.LENGTH_LONG).show();
         }
     }

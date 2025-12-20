@@ -39,27 +39,26 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Инициализация элементов
+
         etFileName = findViewById(R.id.etFileName);
         etQuote = findViewById(R.id.etQuote);
         btnSave = findViewById(R.id.btnSave);
         btnLoad = findViewById(R.id.btnLoad);
         lvFiles = findViewById(R.id.lvFiles);
 
-        // Получение пути к директории Documents
+
         documentsDir = Environment.getExternalStoragePublicDirectory(
                 Environment.DIRECTORY_DOCUMENTS);
 
-        // Создание поддиректории MyQuotes
         File myQuotesDir = new File(documentsDir, DIR_NAME);
         if (!myQuotesDir.exists()) {
             myQuotesDir.mkdirs();
         }
 
-        // Проверка и запрос разрешений
+
         checkAndRequestPermissions();
 
-        // Обработчик сохранения
+
         btnSave.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -67,7 +66,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Обработчик загрузки
+
         btnLoad.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -75,7 +74,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Обновление списка файлов
+        
         updateFileList();
     }
 
@@ -110,7 +109,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        // Добавляем расширение .txt если его нет
+       
         if (!fileName.endsWith(".txt")) {
             fileName += ".txt";
         }
@@ -193,7 +192,7 @@ public class MainActivity extends AppCompatActivity {
                 );
                 lvFiles.setAdapter(adapter);
 
-                // Обработчик клика по файлу в списке
+                
                 lvFiles.setOnItemClickListener((parent, view, position, id) -> {
                     String selectedFile = fileNames.get(position);
                     etFileName.setText(selectedFile.replace(".txt", ""));

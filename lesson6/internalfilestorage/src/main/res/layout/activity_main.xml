@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- Поле для ввода даты -->
+  
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -18,7 +18,6 @@
         android:hint="Например: 9 мая 1945 года"
         android:inputType="text" />
 
-    <!-- Поле для описания -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -33,7 +32,7 @@
         android:inputType="textMultiLine"
         android:gravity="top" />
 
-    <!-- Кнопка сохранения -->
+
     <Button
         android:id="@+id/btnSave"
         android:layout_width="match_parent"
@@ -41,7 +40,7 @@
         android:text="Сохранить в файл"
         android:layout_marginTop="24dp" />
 
-    <!-- Кнопка загрузки -->
+
     <Button
         android:id="@+id/btnLoad"
         android:layout_width="match_parent"
@@ -49,7 +48,6 @@
         android:text="Загрузить из файла"
         android:layout_marginTop="16dp" />
 
-    <!-- TextView для отображения загруженных данных -->
     <TextView
         android:id="@+id/tvResult"
         android:layout_width="match_parent"

@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
     private ImageView imageView;
     private boolean isWork = false;
 
-    // Новый способ запроса разрешений (для Android 10+)
+
     private ActivityResultLauncher<String[]> requestPermissionLauncher;
     private ActivityResultLauncher<Intent> cameraLauncher;
 
@@ -46,10 +46,10 @@ public class MainActivity extends AppCompatActivity {
 
         imageView = findViewById(R.id.imageView);
 
-        // Инициализация нового лаунчера разрешений
+
         initPermissionLaunchers();
 
-        // Проверяем разрешения при запуске
+
         checkPermissions();
 
         imageView.setOnClickListener(new View.OnClickListener() {
@@ -68,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void initPermissionLaunchers() {
-        // Лаунчер для запроса разрешений
+
         requestPermissionLauncher = registerForActivityResult(
                 new ActivityResultContracts.RequestMultiplePermissions(),
                 permissions -> {
@@ -95,7 +95,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 });
 
-        // Лаунчер для камеры
+        
         cameraLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
@@ -105,7 +105,7 @@ public class MainActivity extends AppCompatActivity {
                             Toast.makeText(this, "Фото сохранено!", Toast.LENGTH_SHORT).show();
                             Log.d(TAG, "Фото отображено: " + imageUri);
 
-                            // После сохранения фото, сканируем его в галерею
+                            
                             Intent mediaScanIntent = new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE);
                             mediaScanIntent.setData(imageUri);
                             sendBroadcast(mediaScanIntent);
@@ -117,15 +117,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void checkPermissions() {
-        // Для Android 14 (SDK 34+) нужны другие разрешения
+        
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // Android 13+ (API 33+)
+            
             checkPermissionsForAndroid13Plus();
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // Android 11-12 (API 30-32)
+            
             checkPermissionsForAndroid11Plus();
         } else {
-            // Android 10 и ниже
+            
             checkPermissionsForLegacy();
         }
     }
@@ -133,15 +133,15 @@ public class MainActivity extends AppCompatActivity {
     private void checkPermissionsForAndroid13Plus() {
         String[] permissions;
 
-        // Для Android 14 (SDK 34+)
+    
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             permissions = new String[] {
                     Manifest.permission.CAMERA,
                     Manifest.permission.READ_MEDIA_IMAGES,
-                    Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED  // Для Android 14
+                    Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED  
             };
         }
-        // Для Android 13 (SDK 33)
+       
         else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             permissions = new String[] {
                     Manifest.permission.CAMERA,
@@ -164,24 +164,24 @@ public class MainActivity extends AppCompatActivity {
             isWork = true;
             Log.d(TAG, "Все разрешения уже предоставлены (Android 13+)");
         } else {
-            // Запрашиваем разрешения
+     
             requestPermissionLauncher.launch(permissions);
         }
     }
 
     private void checkPermissionsForAndroid11Plus() {
-        // Android 11-12: READ_EXTERNAL_STORAGE устарел, используем управление всеми файлами
+ 
         if (Environment.isExternalStorageManager()) {
             isWork = true;
             Log.d(TAG, "Доступ ко всем файлам предоставлен");
         } else {
-            // Запрос на управление всеми файлами
+
             Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
             Uri uri = Uri.fromParts("package", getPackageName(), null);
             intent.setData(uri);
             startActivity(intent);
 
-            // Также запрашиваем камеру
+ 
             String[] permissions = new String[] {Manifest.permission.CAMERA};
             requestPermissionLauncher.launch(permissions);
         }
@@ -227,7 +227,7 @@ public class MainActivity extends AppCompatActivity {
                     cameraIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     cameraIntent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
 
-                    // Запускаем через новый лаунчер
+                 
                     cameraLauncher.launch(cameraIntent);
                 }
             }
@@ -243,7 +243,7 @@ public class MainActivity extends AppCompatActivity {
                 .format(new Date());
         String imageFileName = "JPEG_" + timeStamp + "_";
 
-        // Для Android 10+ используем MediaStore
+   
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             return createImageFileForAndroid10Plus(imageFileName);
         } else {
@@ -260,7 +260,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private File createImageFileForAndroid10Plus(String imageFileName) throws IOException {
-        // В Android 10+ файлы сохраняются в специальные директории
+  
         File picturesDir = Environment.getExternalStoragePublicDirectory(
                 Environment.DIRECTORY_PICTURES);
         File appDir = new File(picturesDir, "CameraApp");

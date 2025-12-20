@@ -22,19 +22,19 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Инициализация элементов интерфейса
+
         etGroup = findViewById(R.id.etGroup);
         etNumber = findViewById(R.id.etNumber);
         etMovie = findViewById(R.id.etMovie);
         btnSave = findViewById(R.id.btnSave);
 
-        // Инициализация SharedPreferences с именем "mirea_settings"
+
         sharedPref = getSharedPreferences("mirea_settings", Context.MODE_PRIVATE);
 
-        // Загрузка сохраненных данных при запуске
+
         loadSavedData();
 
-        // Обработчик нажатия кнопки сохранения
+
         btnSave.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -44,12 +44,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void saveData() {
-        // Получение данных из полей ввода
+
         String group = etGroup.getText().toString();
         String numberStr = etNumber.getText().toString();
         String movie = etMovie.getText().toString();
 
-        // Проверка на пустые поля
+
         if (group.isEmpty() || numberStr.isEmpty() || movie.isEmpty()) {
             Toast.makeText(this, "Заполните все поля!", Toast.LENGTH_SHORT).show();
             return;
@@ -58,7 +58,6 @@ public class MainActivity extends AppCompatActivity {
         try {
             int number = Integer.parseInt(numberStr);
 
-            // Сохранение данных в SharedPreferences
             SharedPreferences.Editor editor = sharedPref.edit();
             editor.putString("GROUP", group);
             editor.putInt("NUMBER", number);
@@ -73,12 +72,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadSavedData() {
-        // Загрузка сохраненных данных по ключам
+
         String group = sharedPref.getString("GROUP", "");
         int number = sharedPref.getInt("NUMBER", 0);
         String movie = sharedPref.getString("MOVIE", "");
 
-        // Установка значений в поля ввода
+
         etGroup.setText(group);
         etNumber.setText(number > 0 ? String.valueOf(number) : "");
         etMovie.setText(movie);

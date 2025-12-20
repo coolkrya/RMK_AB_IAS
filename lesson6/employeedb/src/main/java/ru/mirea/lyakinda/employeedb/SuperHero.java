@@ -16,10 +16,10 @@ public class SuperHero {
     public int powerLevel;
     public String firstAppearance;
 
-    // Конструктор по умолчанию
+
     public SuperHero() {}
 
-    // Конструктор с параметрами
+
     public SuperHero(String name, String realName, String universe,
                      String powers, int powerLevel, String firstAppearance) {
         this.name = name;
@@ -30,7 +30,7 @@ public class SuperHero {
         this.firstAppearance = firstAppearance;
     }
 
-    // Геттеры и сеттеры
+
     public long getId() { return id; }
     public void setId(long id) { this.id = id; }
 

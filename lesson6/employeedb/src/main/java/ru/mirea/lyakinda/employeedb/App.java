@@ -13,7 +13,7 @@ public class App extends Application {
         instance = this;
         database = AppDatabase.getInstance(this);
 
-        // Добавим тестовые данные при первом запуске
+ 
         populateInitialData();
     }
 
@@ -28,7 +28,7 @@ public class App extends Application {
     private void populateInitialData() {
         new Thread(() -> {
             if (getDatabase().superheroDao().getCount() == 0) {
-                // Добавляем начальные данные
+            
                 SuperHero hero1 = new SuperHero(
                         "Супермен",
                         "Кларк Кент",

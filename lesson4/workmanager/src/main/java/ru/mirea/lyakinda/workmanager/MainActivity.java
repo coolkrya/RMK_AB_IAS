@@ -28,10 +28,10 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Обновляем статус устройства
+ 
         updateDeviceStatus();
 
-        // Обработчики кнопок
+
         binding.buttonOneTime.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -69,30 +69,30 @@ public class MainActivity extends AppCompatActivity {
     private void startOneTimeWork() {
         logMessage("Запуск разовой задачи #" + taskCounter);
 
-        // Создаем ограничения (как в задании)
+   
         Constraints constraints = new Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.UNMETERED)  // WiFi, не мобильный интернет
-                .setRequiresCharging(true)                     // Только при зарядке
-                .setRequiresBatteryNotLow(true)                // Батарея не на низком уровне
+                .setRequiredNetworkType(NetworkType.UNMETERED)  
+                .setRequiresCharging(true)                     
+                .setRequiresBatteryNotLow(true)                
                 .build();
 
-        // Подготавливаем входные данные
+
         Data inputData = new Data.Builder()
                 .putString("KEY_DATA", "Студент MIREA")
                 .putInt("TASK_NUMBER", taskCounter)
                 .build();
 
-        // Создаем запрос на выполнение задачи
+        
         OneTimeWorkRequest uploadWorkRequest =
                 new OneTimeWorkRequest.Builder(UploadWorker.class)
                         .setConstraints(constraints)
                         .setInputData(inputData)
                         .build();
 
-        // Запускаем задачу
+       
         WorkManager.getInstance(this).enqueue(uploadWorkRequest);
 
-        // Следим за статусом задачи
+        
         WorkManager.getInstance(this)
                 .getWorkInfoByIdLiveData(uploadWorkRequest.getId())
                 .observe(this, workInfo -> {
@@ -110,7 +110,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 });
 
-        // Также запускаем задачу с уведомлением (без ограничений)
+        
         startNotificationWorker();
 
         taskCounter++;
@@ -120,16 +120,16 @@ public class MainActivity extends AppCompatActivity {
     private void startPeriodicWork() {
         logMessage("Запуск периодической задачи (каждые 15 минут)");
 
-        // Ограничения помягче для периодической задачи
+        
         Constraints constraints = new Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.CONNECTED)  // Любое подключение
+                .setRequiredNetworkType(NetworkType.CONNECTED)  
                 .setRequiresBatteryNotLow(true)
                 .build();
 
-        // Периодическая задача (минимум 15 минут)
+        
         PeriodicWorkRequest periodicWorkRequest =
                 new PeriodicWorkRequest.Builder(UploadWorker.class,
-                        15, TimeUnit.MINUTES)  // Интервал
+                        15, TimeUnit.MINUTES)  
                         .setConstraints(constraints)
                         .build();
 
@@ -149,7 +149,7 @@ public class MainActivity extends AppCompatActivity {
 
         OneTimeWorkRequest notificationRequest =
                 new OneTimeWorkRequest.Builder(NotificationWorker.class)
-                        .setInitialDelay(10, TimeUnit.SECONDS)  // Задержка 10 сек
+                        .setInitialDelay(10, TimeUnit.SECONDS)  
                         .setInputData(inputData)
                         .build();
 
@@ -167,12 +167,12 @@ public class MainActivity extends AppCompatActivity {
     private void logMessage(String message) {
         Log.d(TAG, message);
 
-        // Обновляем UI
+        
         String currentLog = binding.textViewLog.getText().toString();
         String timestamp = getCurrentTime();
         binding.textViewLog.setText(currentLog + "\n[" + timestamp + "] " + message);
 
-        // Прокручиваем вниз
+        
         binding.textViewLog.post(() -> {
             int scrollAmount = binding.textViewLog.getLayout()
                     .getLineTop(binding.textViewLog.getLineCount()) -

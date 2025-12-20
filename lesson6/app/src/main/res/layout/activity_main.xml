@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- Поле для номера группы -->
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -18,7 +18,7 @@
         android:hint="Введите номер группы"
         android:inputType="text" />
 
-    <!-- Поле для номера по списку -->
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -32,7 +32,6 @@
         android:hint="Введите номер по списку"
         android:inputType="number" />
 
-    <!-- Поле для любимого фильма/сериала -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -46,7 +45,6 @@
         android:hint="Введите название"
         android:inputType="text" />
 
-    <!-- Кнопка сохранения -->
     <Button
         android:id="@+id/btnSave"
         android:layout_width="match_parent"
