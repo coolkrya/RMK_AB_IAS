@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Для внешнего хранилища (Android 10+) -->
+    <external-path
+        name="external_files"
+        path="." />
+
+    <!-- Для Pictures папки -->
+    <external-files-path
+        name="my_images"
+        path="Pictures/" />
+
+    <!-- Для DCIM папки -->
+    <external-files-path
+        name="dcim"
+        path="DCIM/" />
+
+    <!-- Для кэша -->
+    <cache-path
+        name="cache"
+        path="." />
+
+    <!-- Для внутреннего хранилища -->
+    <files-path
+        name="files"
+        path="." />
+</paths>
